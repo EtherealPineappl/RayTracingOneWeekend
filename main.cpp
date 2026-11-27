@@ -6,8 +6,16 @@
 int main() {
 
     // Image
-    int imageWidth = 256;
-    int imageHeight = 256;
+    auto aspectRatio = 16.0 / 9.0;
+    int imageWidth = 400;
+
+    // Calculate Image height and make sure that it is atleast 1
+    int imageHeight = int(imageWidth / aspectRatio);
+    imageHeight = (imageHeight < 1) ? 1 : imageHeight;
+
+    // Viewport widths less than 1 are ok since they are real valued
+    auto viewportHeight = 2.0;
+    auto viewportWidth = viewportHeight * (double(imageWidth)/imageHeight);
 
     // Render
     std::cout << "P3\n" << imageWidth << ' ' << imageHeight << "\n255\n";

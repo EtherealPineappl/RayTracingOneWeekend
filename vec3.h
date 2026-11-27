@@ -45,10 +45,10 @@ class vec3 {
             return e[0]*e[0] + e[1]*e[1] + e[2]*e[2];
         }
         
-        // Point juice is an alias for vec3; for clarity
-        using point3 = vec3;
 
 };
+        // Point juice is an alias for vec3; for clarity
+        using point3 = vec3;
 
         // Vector utility functions
         inline std::ostream& operator<<(std::ostream& out, const vec3& v) {
