@@ -38,10 +38,10 @@ class vec3 {
         }
 
         double length() const {
-            return std::sqrt(length_squared());
+            return std::sqrt(lengthSquared());
         }
 
-        double length_squared() const {
+        double lengthSquared() const {
             return e[0]*e[0] + e[1]*e[1] + e[2]*e[2];
         }
         
@@ -56,7 +56,7 @@ class vec3 {
         }
 
         inline vec3 operator+(const vec3& u, const vec3& v) {
-            return vec3(u.e[0] + v.e[0], u.e[1] + v.e[0], u.e[0] + v.e[0]);
+            return vec3(u.e[0] + v.e[0], u.e[1] + v.e[1], u.e[2] + v.e[2]);
         }
 
         inline vec3 operator-(const vec3& u, const vec3& v) {
@@ -91,7 +91,7 @@ class vec3 {
                 u.e[0] * v.e[1] - u.e[1] * v.e[0]);
         }
 
-        inline vec3 unit_vector(const vec3& v) {
+        inline vec3 unitVector(const vec3& v) {
             return v / v.length();  
         }
 
