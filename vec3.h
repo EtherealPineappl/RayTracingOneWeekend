@@ -27,9 +27,9 @@ class vec3 {
         }
 
         vec3& operator*=(double t) {
-            e[0] += t;
-            e[1] += t;
-            e[2] += t;
+            e[0] *= t;
+            e[1] *= t;
+            e[2] *= t;
             return *this;
         }
 
@@ -64,7 +64,7 @@ class vec3 {
         }
 
         inline vec3 operator*(const vec3& u, const vec3& v) {
-            return vec3(u.e[0] * v.e[0], v.e[1] * v.e[1], v.e[2] * v.e[2]);
+            return vec3(u.e[0] * v.e[0], u.e[1] * v.e[1], u.e[2] * v.e[2]);
         }
 
         inline vec3 operator*(double t, const vec3& v) {
@@ -80,8 +80,8 @@ class vec3 {
         }
 
         inline double dot(const vec3& u, const vec3& v) {
-            return u.e[0] * v.e[0],
-                + u.e[1] * v.e[1],
+            return u.e[0] * v.e[0] +
+                + u.e[1] * v.e[1] +
                 + u.e[2] * v.e[2];
         }
 
