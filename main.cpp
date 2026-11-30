@@ -1,7 +1,10 @@
 #include <iostream>
+
+// Common Headers
 #include "color.h"
 #include "ray.h"
 #include "vec3.h"
+#include "interval.h"
 
 double hitSphere(const point3& center, double radius, const ray& r) {
     vec3 oc = center - r.origin();
