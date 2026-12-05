@@ -3,17 +3,17 @@
 
 #include "rtweekend.h"
 
-class hitRecord {
+class hit_record {
     public:
         point3 p;
         vec3 normal;
         double t;
-        bool frontFace;
+        bool front_face;
 
-        void set_face_normal(const ray& r, const vec3& outwardNormal) {
+        void set_face_normal(const ray& r, const vec3& outward_normal) {
             //The parameter 'outwardNormal' is assumed to have unit length
-            frontFace = dot(r.direction(), outwardNormal) < 0;
-            normal = frontFace ? outwardNormal : -outwardNormal;
+            front_face = dot(r.direction(), outward_normal) < 0;
+            normal = front_face ? outward_normal : -outward_normal;
         }
 };
 

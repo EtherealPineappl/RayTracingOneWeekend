@@ -1,2 +1,4 @@
 # editor caches
 .vs/
+build/
+*.ppm
