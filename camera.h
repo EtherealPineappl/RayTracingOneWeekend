@@ -2,7 +2,9 @@
 #define CAMERA_H
 
 #include "hittable.h"
+#include "third_party/stb_image_write.h"
 
+#include <array>
 #include <fstream>
 
 class camera {
@@ -23,6 +25,8 @@ public:
 		initialize();
 
 		outFile << "P3\n" << image_width << ' ' << image_height << "\n255\n";
+		std::vector<unsigned char> png_pixels;
+		png_pixels.reserve(image_width * image_height * 3);
 
 		for (int j = 0; j < image_height; j++) {
 			std::clog << "\rScanlines remainging: " << (image_height - j) << ' ' << std::flush;
@@ -33,12 +37,21 @@ public:
 					pixel_color += ray_color(r, max_depth, world);
 				}
 				write_color(outFile, pixel_samples_scale * pixel_color);
+
+				std::array<unsigned char, 3> png_color_bytes = color_to_bytes(pixel_samples_scale * pixel_color);
+				for (int c : png_color_bytes) {
+					png_pixels.push_back(static_cast<unsigned char>(c));
+				}
 			}
 
 		}
 
+		// To PNG
+		stbi_write_png("rendered.png", image_width, image_height, 3, png_pixels.data(), image_width * 3);
+
+
 		std::clog << "\rDone.                        \n";
-		return 1;
+		return 0;
 	}
 
 private:
@@ -88,7 +101,7 @@ private:
 	}
 
 	vec3 sample_square() const {
-		return vec3(random_double() - 0.05, random_double() - 0.5, 0);
+		return vec3(random_double() - 0.5, random_double() - 0.5, 0);
 	}
 
 	color ray_color(const ray& r, int depth, const hittable& world) const {

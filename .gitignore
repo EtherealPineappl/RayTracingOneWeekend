@@ -1,4 +1,9 @@
 # editor caches
 .vs/
+.vscode/
+
+
 build/
 *.ppm
+*.png
+out/

@@ -19,4 +19,5 @@ int main() {
     cam.max_depth = 50;
 
     cam.render(world);
+
 }
