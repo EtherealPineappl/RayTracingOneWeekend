@@ -7,3 +7,5 @@ build/
 *.ppm
 *.png
 out/
+
+!docs/renders/*.png
